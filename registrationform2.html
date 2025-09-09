@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: cyan;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      width: 90%;
+      max-width: 600px;
+      background: palevioletred;
+      border-radius: 15px;
+      padding: 20px 30px;
+      color: white;
+    }
+    
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin: 12px 0;
+      align-items: center;
+    }
+    label {
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border: 2px solid aqua;
+    }
+    .gender-options,
+    .hobbies-options {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: white;
+      color: palevioletred;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background: whitesmoke;
+    }
+    @media (max-width: 600px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      .row {
+        grid-template-columns: 1fr 1.4fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Student Registration Form</h1>
+    <form>
+      <div class="row">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required />
+      </div>
+
+      <div class="row">
+        <label>Gender:</label>
+        <div class="gender-options">
+          <label><input type="radio" name="gender" value="male" required /> Male</label>
+          <label><input type="radio" name="gender" value="female" /> Female</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Hobbies:</label>
+        <div class="hobbies-options">
+          <label><input type="checkbox" name="hobbies" value="singing" /> Singing</label>
+          <label><input type="checkbox" name="hobbies" value="cooking" /> Cooking</label>
+          <label><input type="checkbox" name="hobbies" value="dancing" /> Dancing</label>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="college">College:</label>
+        <select name="college" id="college" required>
+          <option value="">Select College</option>
+          <option value="ananthalakshmi">Ananthalakshmi College</option>
+          <option value="basara">Basara Institute College</option>
+          <option value="chiranjeevi">Chiranjeevi College</option>
+          <option value="dnr">DNR College</option>
+          <option value="eit">Educational Institute of Technology</option>
+          <option value="srinivasa">Srinivasa Ramanujan Institute of Technology</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="row">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
